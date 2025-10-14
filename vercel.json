@@ -1,6 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/install.sh", "destination": "/api/install" },
-    { "source": "/uninstall.sh", "destination": "/api/uninstall" }
-  ]
-}
