@@ -1,0 +1,26 @@
+---
+import Stage from './Stage.astro';
+import { steps } from '../data/site';
+---
+
+<section id="how" class="border-t border-line-soft">
+  <div class="wrap py-10 sm:py-11">
+    <h2 class="m-0 mb-6 font-mono text-sm font-normal text-faint">how it works</h2>
+
+    <Stage />
+
+    <div class="mt-10 border-t border-line-soft">
+      {
+        steps.map((s) => (
+          <div class="flex items-baseline gap-4 border-b border-line-soft py-3.5">
+            <span class="w-14 shrink-0 font-mono text-xs text-faint">{s.n}</span>
+            <span class="min-w-0">
+              <span class="font-medium">{s.lead}</span>{' '}
+              <span class="text-muted" set:html={s.body} />
+            </span>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

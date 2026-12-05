@@ -1,0 +1,45 @@
+---
+import { installCmd, oses } from '../data/site';
+---
+
+<div id="install" class="mt-6">
+  <button
+    type="button"
+    id="install-cmd"
+    data-cmd={installCmd}
+    class="flex w-full items-center gap-2 border border-line bg-panel px-3 py-3 text-left font-mono text-[0.8rem] text-muted transition-colors hover:border-edge sm:w-fit sm:min-w-96"
+  >
+    <span class="text-faint">$</span>
+    <span class="overflow-x-auto whitespace-nowrap text-fg">{installCmd}</span>
+    <span id="install-copy" class="ml-auto shrink-0 pl-3 text-faint">[copy]</span>
+  </button>
+  <div class="mt-2.5 flex flex-wrap gap-2 font-mono text-xs text-faint">
+    {
+      oses.map((o) => (
+        <span class="border border-line px-2 py-0.5">
+          {o.label}
+          {o.note && <em class="ml-1 not-italic opacity-70">{o.note}</em>}
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const cmd = document.getElementById('install-cmd');
+  const copy = document.getElementById('install-copy');
+
+  cmd?.addEventListener('click', () => {
+    const text = cmd.dataset.cmd ?? '';
+    const say = (label: string) => {
+      if (copy) copy.textContent = label;
+      setTimeout(() => {
+        if (copy) copy.textContent = '[copy]';
+      }, 1600);
+    };
+    navigator.clipboard?.writeText(text).then(
+      () => say('[copied]'),
+      () => say('[copy failed]'),
+    );
+  });
+</script>

@@ -1,7 +1,175 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Neutral dark ramp shared with the portfolio (cv): flat greys, hairline
+   borders, mono meta labels. Geist for text, Geist Mono for anything that
+   reads like a terminal. */
+@theme {
+  --color-bg: #0c0c0c;
+  --color-panel: #111111;
+  --color-panel-2: #161616;
+  --color-line: #242424;
+  --color-line-soft: #1c1c1c;
+  --color-edge: #3a3a3a;
+  --color-fg: #e6e6e6;
+  --color-muted: #9d9d9d;
+  --color-faint: #727272;
+  --color-live: #7bd88f;
 
-html {
-  scroll-behavior: smooth;
+  --container-page: 60rem;
+
+  --font-sans: 'Geist Variable', Geist, Inter, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, 'SF Mono',
+    Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-sm leading-relaxed text-fg antialiased;
+    margin: 0;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .caret {
+      animation: none;
+    }
+  }
+}
+
+@layer components {
+  /* The stage: a browser-chrome panel whose tab row switches between the four
+     prefixes. The address bar stays put; only the resolved query changes. */
+  .stage {
+    @apply border border-line bg-panel;
+  }
+
+  .stage-tabs {
+    @apply flex overflow-x-auto border-b border-line-soft;
+  }
+
+  .stage-tabs button {
+    @apply shrink-0 cursor-pointer border-0 border-r border-line-soft bg-transparent
+      px-3.5 py-2.5 font-mono text-[0.72rem] text-faint transition-colors;
+  }
+
+  .stage-tabs button:hover {
+    @apply text-muted;
+  }
+
+  .stage-tabs button[data-active] {
+    @apply bg-bg text-fg;
+  }
+
+  .stage-body {
+    @apply p-4 sm:p-5;
+  }
+
+  .bar {
+    @apply flex items-center gap-2 border border-line bg-bg px-2.5 py-2 font-mono
+      text-[0.78rem] text-muted;
+  }
+
+  .bar .dots {
+    @apply flex gap-1 pr-1;
+  }
+
+  .bar .dots i {
+    @apply block size-2 rounded-full bg-line;
+  }
+
+  .bar .pfx {
+    @apply text-live;
+  }
+
+  .bar .q {
+    @apply text-fg;
+  }
+
+  .bar .caret {
+    @apply inline-block h-[0.9em] w-px bg-muted align-baseline;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  .trace {
+    @apply mt-4 flex flex-col gap-2;
+  }
+
+  .trace .row {
+    @apply flex items-baseline gap-4;
+  }
+
+  .trace .k {
+    @apply w-20 shrink-0 font-mono text-[0.78rem] text-faint;
+  }
+
+  .trace .v {
+    @apply min-w-0 font-mono text-[0.78rem] text-muted [overflow-wrap:anywhere];
+  }
+
+  .trace .v b {
+    @apply font-medium text-fg;
+  }
+
+  .trace .ok {
+    @apply text-live;
+  }
+
+  .tag {
+    @apply border border-line px-1.5 py-px font-mono text-[0.66rem] text-faint;
+  }
+
+  .tabline {
+    @apply flex items-center gap-2 text-muted;
+  }
+
+  .tabline i {
+    @apply block size-1.5 shrink-0 bg-live;
+  }
+
+  .pane {
+    display: none;
+  }
+
+  .pane[data-active] {
+    display: block;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }

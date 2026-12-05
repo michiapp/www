@@ -1,16 +1,19 @@
 ---
-import { Github, Code, MessageSquare } from '@lucide/astro';
+import { docs, license, repo, releases } from '../data/site';
+
+const year = new Date().getFullYear();
 ---
-<footer class="py-12 px-4 pt-8 text-center text-sm text-gray-500 dark:text-gray-400 transition-colors">
-  <p>
-    Built with ❤️ by 
-    <a 
-      href="https://github.com/OrbitalJin" 
-      target="_blank" 
-      rel="noopener noreferrer" 
-      class="hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
-    >
-      @OrbitalJin
-    </a>
-  </p>
+
+<footer class="border-t border-line-soft">
+  <div
+    class="wrap flex flex-col gap-2 py-5 pb-10 font-mono text-xs text-faint sm:flex-row sm:items-center sm:gap-4"
+  >
+    <span>&copy; {year} orbitaljin</span>
+    <span class="flex flex-wrap gap-4 sm:ml-auto">
+      <a class="transition-colors hover:text-fg" href={repo}>github</a>
+      <a class="transition-colors hover:text-fg" href={releases}>releases</a>
+      <a class="transition-colors hover:text-fg" href={docs}>docs</a>
+      <a class="transition-colors hover:text-fg" href={license}>license</a>
+    </span>
+  </div>
 </footer>

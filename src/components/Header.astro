@@ -1,35 +1,33 @@
 ---
-import { Github } from '@lucide/astro';
-import ThemeToggle from './ThemeToggle.astro';
-import Logo from "./Logo.astro"
-
-const githubLink = "https://github.com/michiapp/michi";
+import { nav } from '../data/site';
+import Logo from './Logo.astro';
 ---
 
-<header class="sticky top-0 z-50 px-6 py-4 backdrop-blur-xl bg-white/70 dark:bg-gray-900/70 border-b border-gray-200 dark:border-gray-800">
-  <div class="container mx-auto flex items-center justify-between">
-    <Logo/>
-    <div class="flex items-center gap-2">
-      <a
-        href={githubLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden md:flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition"
-      >
-        <Github size={18} />
-        GitHub
-      </a>
-      <a
-        href={githubLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="md:hidden flex items-center justify-center w-9 h-9 border border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition"
-        aria-label="GitHub"
-      >
-        <Github size={18} />
-      </a>
-      <ThemeToggle />
-    </div>
-
+<header class="border-b border-line-soft">
+  <div class="wrap flex h-14 items-center gap-3 sm:gap-4.5">
+    <a
+      class="flex items-center border-r border-line pr-3 sm:pr-4.5"
+      href="#top"
+      aria-label="michi"
+    >
+      <Logo />
+    </a>
+    <nav class="flex flex-wrap gap-4 text-sm text-muted sm:gap-5">
+      {
+        nav.map((n) => {
+          const external = n.href.startsWith('http');
+          return (
+            <a
+              class="transition-colors hover:text-fg"
+              href={n.href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener' : undefined}
+            >
+              {n.label}
+            </a>
+          );
+        })
+      }
+    </nav>
   </div>
 </header>

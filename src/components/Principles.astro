@@ -1,0 +1,20 @@
+---
+import { principles } from '../data/site';
+---
+
+<section id="principles" class="border-t border-line-soft">
+  <div class="wrap py-10 sm:py-11">
+    <h2 class="m-0 mb-6 font-mono text-sm font-normal text-faint">principles</h2>
+    <div class="grid gap-px overflow-hidden border border-line bg-line-soft sm:grid-cols-3">
+      {
+        principles.map((p) => (
+          <div class="bg-bg p-5.5">
+            <div class="font-mono text-xs text-faint">{p.n}</div>
+            <h4 class="mt-3 mb-1.5 text-base font-medium">{p.title}</h4>
+            <p class="m-0 text-sm leading-relaxed text-muted">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

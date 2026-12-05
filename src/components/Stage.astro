@@ -1,0 +1,46 @@
+---
+import { panes } from '../data/site';
+
+// The address bar is shared; only its typed query swaps with the active tab.
+const bars = Object.fromEntries(panes.map((p) => [p.key, p.bar]));
+---
+
+<div class="stage">
+  <div class="stage-tabs">
+    {
+      panes.map((p, i) => (
+        <button type="button" data-pane={p.key} data-active={i === 0 ? '' : undefined}>
+          {p.tab}
+        </button>
+      ))
+    }
+  </div>
+  <div class="stage-body">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span id="bar-url" set:html={panes[0].bar}></span>
+    </div>
+    <div class="panes">
+      {
+        panes.map((p, i) => (
+          <div class="pane" data-pane={p.key} data-active={i === 0 ? '' : undefined} set:html={p.body} />
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ bars }}>
+  const tabs = Array.from(document.querySelectorAll('.stage-tabs button'));
+  const panes = Array.from(document.querySelectorAll('.stage-body .pane'));
+  const url = document.getElementById('bar-url');
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.pane;
+      for (const other of tabs) other.toggleAttribute('data-active', other === tab);
+      for (const pane of panes) pane.toggleAttribute('data-active', pane.dataset.pane === key);
+      if (url) url.innerHTML = bars[key] ?? '';
+    });
+  }
+</script>

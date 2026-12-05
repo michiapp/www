@@ -1,119 +1,44 @@
 ---
-import { Copy, Github, ChevronDown, Zap } from '@lucide/astro';
-import ReleaseBadge from "./ReleaseBadge.astro"
-import MacOS from "./os/MacOS.astro"
-import Linux from "./os/Linux.astro"
-import Windows from "./os/Windows.astro"
+import InstallCmd from './InstallCmd.astro';
+import { actions } from '../data/site';
 ---
-<section class="min-h-screen py-28 px-4 bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors">
-  <div class="container mx-auto text-center max-w-4xl mt-6">
 
-    <ReleaseBadge/>
+<section id="top" class="wrap pt-11 pb-9 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-15">
+  <p class="m-0 mb-3 font-mono text-xs text-faint">local search multiplexer</p>
+  <h1 class="m-0 text-2xl leading-tight font-medium tracking-tight sm:text-4xl">michi</h1>
+  <p class="mt-1.5 mb-0 font-mono text-sm text-faint">
+    bangs, shortcuts and sessions, resolved on your machine
+  </p>
+  <p class="mt-6 mb-0 max-w-prose text-muted">
+    Point your browser's search bar at michi and the prefixes come alive.
+    <code class="font-mono text-fg">!g</code> runs a bang,
+    <code class="font-mono text-fg">#repos</code> opens a shortcut,
+    <code class="font-mono text-fg">@dev</code> launches a session of tabs. A single Go binary,
+    listening on localhost.
+  </p>
 
-    <h1 class="text-5xl font-semibold my-6 leading-tight">
-      Private Search 
-      <span class="text-gray-500 dark:text-gray-400">Multiplexer</span>
-    </h1>
+  <InstallCmd />
 
-    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-      Supercharge your browser with zero friction.
-    </p>
-
-    <div
-      id="curlCommandBlock"
-      class="hidden md:block group bg-gray-100 dark:bg-gray-800 rounded-lg p-4 max-w-lg mx-auto font-mono text-sm transition-all
-             hover:shadow-sm active:shadow-md cursor-pointer relative overflow-x-auto whitespace-nowrap active:-translate-y-1"
-    >
-      curl -fsSL https://michi.run/install.sh | sh
-      <span
-        id="copyFeedback"
-        class="absolute bottom-1/2 translate-y-1/2 right-2 text-xs text-green-600 dark:text-green-400 opacity-0 transition-opacity duration-300"
-      />
-      <Copy
-        stroke-width={1}
-        class="group-hover:opacity-60 group-active:opacity-100 absolute bottom-1/2 translate-y-1/2 left-4 opacity-30 transition-opacity"
-      />
-    </div>
-
-    <div class="hidden md:flex justify-center items-center gap-8 mt-4 opacity-90">
-
-      <!-- Linux -->
-      <div class="flex items-center gap-2">
-        <Linux class="h-7 w-7" />
-        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Linux</span>
-      </div>
-
-      <!-- macOS -->
-      <div class="flex items-center gap-2">
-        <MacOS class="h-7 w-7" />
-        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">macOS</span>
-      </div>
-
-      <!-- WSL2 -->
-      <div class="flex items-center gap-2">
-        <Windows class="h-7 w-7" />
-        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">WSL2</span>
-      </div>
-
-    </div>
-
-    <div class="md:hidden flex justify-center">
-      <span
-        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full 
-               bg-yellow-50 dark:bg-yellow-900/40 
-               border border-yellow-400 dark:border-yellow-600
-               text-sm font-medium text-yellow-700 dark:text-yellow-400"
-      >
-        <Zap size={18} stroke-width={1} />
-        Blazingly fast
-      </span>
-    </div>
-
-    <a
-      href="#about"
-      class="flex animate-bounce justify-center items-center mt-40 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition"
-    >
-      <ChevronDown stroke-width={1} size={50} />
-    </a>
-
+  <div class="mt-4 flex flex-wrap gap-2.5">
+    {
+      actions.map((a) => {
+        const external = a.href.startsWith('http');
+        return (
+          <a
+            href={a.href}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'noopener' : undefined}
+            class:list={[
+              'inline-block border px-3.5 py-2 text-sm transition-colors',
+              a.primary
+                ? 'border-edge text-fg hover:bg-white/5'
+                : 'border-line text-muted hover:border-edge hover:text-fg',
+            ]}
+          >
+            {a.label}
+          </a>
+        );
+      })
+    }
   </div>
 </section>
-
-<script is:inline>
-  const curlCommandBlock = document.getElementById('curlCommandBlock');
-  const copyFeedback = document.getElementById('copyFeedback');
-  const commandToCopy = "curl -fsSL https://michi.run/install.sh | sh";
-
-  if (curlCommandBlock) {
-    curlCommandBlock.addEventListener('click', async () => {
-      let success = false;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(commandToCopy);
-          success = true;
-        }       
-      } catch (err) {
-        console.error('Failed to copy text:', err);
-        success = false;
-      }
-
-      if (copyFeedback) {
-        if (success) {
-          copyFeedback.textContent = 'Copied!';
-          copyFeedback.classList.remove('text-red-600', 'dark:text-red-400');
-          copyFeedback.classList.add('text-green-600', 'dark:text-green-400');
-        } else {
-          copyFeedback.textContent = 'Failed to copy!';
-          copyFeedback.classList.remove('text-green-600', 'dark:text-green-400');
-          copyFeedback.classList.add('text-red-600', 'dark:text-red-400');
-        }
-        copyFeedback.classList.add('opacity-100'); 
-
-        setTimeout(() => {
-          copyFeedback.classList.remove('opacity-100'); 
-          setTimeout(() => { copyFeedback.textContent = ''; }, 300);
-        }, 2000);
-      }
-    });
-  }
-</script>
