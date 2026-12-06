@@ -1,21 +1,17 @@
 export const repo = 'https://github.com/michiapp/michi';
 export const releases = `${repo}/releases`;
 export const license = `${repo}/blob/main/LICENSE`;
-export const docs = `${repo}#readme`;
-export const site = 'https://michi.run';
-export const installCmd = 'curl -fsSL https://michi.run/install.sh | sh';
+export const site = 'https://michi.x1c.dev';
+export const installCmd = 'curl -fsSL https://michi.x1c.dev/install.sh | sh';
 
 export const nav: { label: string; href: string }[] = [
-  { label: 'install', href: '#install' },
   { label: 'how it works', href: '#how' },
   { label: 'principles', href: '#principles' },
   { label: 'cli', href: '#cli' },
-  { label: 'github', href: repo },
 ];
 
 export const actions: { label: string; href: string; primary: boolean }[] = [
   { label: 'github', href: repo, primary: true },
-  { label: 'read the docs', href: docs, primary: false },
 ];
 
 // The four prefixes. Each pane is the resolved-query trace shown under the

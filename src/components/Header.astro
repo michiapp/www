@@ -3,22 +3,22 @@ import { nav } from '../data/site';
 import Logo from './Logo.astro';
 ---
 
-<header class="border-b border-line-soft">
+<header id="top" class="border-b border-line-soft">
   <div class="wrap flex h-14 items-center gap-3 sm:gap-4.5">
     <a
-      class="flex items-center border-r border-line pr-3 sm:pr-4.5"
+      class="flex shrink-0 items-center border-r border-line pr-3 sm:pr-4.5"
       href="#top"
-      aria-label="michi"
+      aria-label="michi, back to top"
     >
       <Logo />
     </a>
-    <nav class="flex flex-wrap gap-4 text-sm text-muted sm:gap-5">
+    <nav class="flex min-w-0 items-center gap-4 overflow-x-auto text-sm text-muted sm:gap-5">
       {
         nav.map((n) => {
           const external = n.href.startsWith('http');
           return (
             <a
-              class="transition-colors hover:text-fg"
+              class="whitespace-nowrap transition-colors hover:text-fg"
               href={n.href}
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener' : undefined}
