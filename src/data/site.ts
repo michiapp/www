@@ -5,8 +5,8 @@ export const site = 'https://michi.x1c.dev';
 export const installCmd = 'curl -fsSL https://michi.x1c.dev/install.sh | sh';
 
 export const nav: { label: string; href: string }[] = [
-  { label: 'how it works', href: '#how' },
-  { label: 'principles', href: '#principles' },
+  { label: 'how', href: '#how' },
+  { label: 'why', href: '#principles' },
   { label: 'cli', href: '#cli' },
 ];
 
@@ -90,21 +90,21 @@ export const principles: { n: string; title: string; body: string }[] = [
   },
 ];
 
-export const steps: { n: string; lead: string; body: string }[] = [
+export const steps: { n: string; title: string; body: string }[] = [
   {
     n: '01',
-    lead: 'Install and serve.',
-    body: '<code class="font-mono text-fg">michi serve --detach</code> starts the service on port 5980 and stays out of the way.',
+    title: 'Run it',
+    body: '<code class="font-mono text-fg">michi serve --detach</code> starts the service on port 5980 and leaves it running in the background.',
   },
   {
     n: '02',
-    lead: 'Point your browser at it.',
-    body: 'Set <code class="font-mono text-fg">http://localhost:5980/search?q=%s</code> as your default search engine.',
+    title: 'Make it your search engine',
+    body: 'Paste <code class="font-mono text-fg">http://localhost:5980/search?q=%s</code> into your browser\'s search settings. No extension, no proxy.',
   },
   {
     n: '03',
-    lead: 'Type a prefix.',
-    body: 'A bang, a shortcut, a session or a history search, all from one address bar.',
+    title: 'Type a prefix',
+    body: '<code class="font-mono text-fg">!g</code> for a bang, <code class="font-mono text-fg">#repos</code> for a shortcut, <code class="font-mono text-fg">@dev</code> for tabs, <code class="font-mono text-fg">$</code> for history. Same address bar as always.',
   },
 ];
 
